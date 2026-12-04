@@ -1,0 +1,40 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Git Checkout') {
+            steps {
+                echo 'Checking out application source code'
+                checkout scm
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t devops-cicd-app:latest .'
+            }
+        }
+
+        stage('Docker Image Verification') {
+            steps {
+                sh 'docker images'
+            }
+        }
+
+        stage('Kubernetes Deployment') {
+            steps {
+                sh 'kubectl apply -f k8s/deployment.yaml'
+                sh 'kubectl apply -f k8s/service.yaml'
+            }
+        }
+
+        stage('Deployment Verification') {
+            steps {
+                sh 'kubectl rollout status deployment/devops-app'
+                sh 'kubectl get pods'
+                sh 'kubectl get services'
+            }
+        }
+    }
+}
