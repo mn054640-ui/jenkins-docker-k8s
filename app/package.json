@@ -1,0 +1,9 @@
+{
+  "name": "devops-cicd-app",
+  "version": "1.0.0",
+  "description": "Jenkins Docker Kubernetes CI/CD project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
